@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta Regresiva para Navidad</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background-color: #061024;
+      background-image: linear-gradient(rgba(5, 12, 28, 0.45), rgba(5, 12, 28, 0.65)),
+                        url('https://i.pinimg.com/originals/da/8a/f5/da8af57be25f0d286cdac0bcef26f184.gif');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    .escenario {
+      max-width: 820px;
+      width: 100%;
+      background: rgba(10, 22, 46, 0.68);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 215, 0, 0.45);
+      border-radius: 26px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.9rem);
+      color: #ffd700;
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.5);
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitulo {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 1.4rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Imagen central de Papá Noel, reno y trineo */
+    .marco-santa {
+      margin: 0 auto 1.6rem;
+      max-width: 460px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #fbbf24;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      background: #ffffff;
+    }
+
+    .marco-santa img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Cronómetro grande */
+    .cronometro {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 160px));
+      justify-content: center;
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.6rem;
+    }
+
+    .caja-tiempo {
+      background: linear-gradient(145deg, rgba(185, 28, 28, 0.92), rgba(110, 20, 20, 0.95));
+      border: 2px solid #fbbf24;
+      border-radius: 16px;
+      padding: 1.1rem 0.5rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .numero {
+      display: block;
+      font-size: clamp(2.3rem, 5.8vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .etiqueta {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: clamp(0.78rem, 1.7vw, 0.95rem);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    /* Botón de música */
+    .btn-musica {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1f2937;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-musica:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.65);
+    }
+
+    .btn-musica.activo {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+    }
+
+    .mensaje-navidad {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: #fde047;
+      font-weight: 800;
+      text-shadow: 0 0 25px rgba(253, 224, 71, 0.9);
+      padding: 1.5rem 0;
+    }
+
+    @media (max-width: 520px) {
+      .cronometro {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="escenario">
+    <h1>Cuenta Regresiva para Navidad</h1>
+    <p class="subtitulo">Falta muy poco para las 12 del 25 de diciembre</p>
+
+    <!-- Foto de Papá Noel con su reno y trineo -->
+    <div class="marco-santa">
+      <img
+        src="https://santatelevision.com/userassets/uploads/2025/12/santa-claus-papa-noel-450x308.jpg"
+        alt="Papá Noel junto a su reno blanco y trineo con regalos en la nieve"
+      >
+    </div>
+
+    <!-- Cronómetro gigante -->
+    <section id="reloj" class="cronometro">
+      <div class="caja-tiempo">
+        <span class="numero" id="dias">00</span>
+        <span class="etiqueta">Días</span>
+      </div>
+      <div class="caja-tiempo">
+        <span class="numero" id="horas">00</span>
+        <span class="etiqueta">Horas</span>
+      </div>
+      <div class="caja-tiempo">
+        <span class="numero" id="minutos">00</span>
+        <span class="etiqueta">Minutos</span>
+      </div>
+      <div class="caja-tiempo">
+        <span class="numero" id="segundos">00</span>
+        <span class="etiqueta">Segundos</span>
+      </div>
+    </section>
+
+    <!-- Control de música navideña -->
+    <button id="btnMusica" class="btn-musica" type="button">
+      Escuchar música de Navidad
+    </button>
+  </main>
+
+  <script>
+    // --- 1. Cronómetro hasta las 00:00 del 25 de diciembre ---
+    function actualizarCronometro() {
+      const ahora = new Date();
+      const anioActual = ahora.getFullYear();
+
+      // 25 de diciembre a las 00:00:00
+      let objetivoNavidad = new Date(anioActual, 11, 25, 0, 0, 0);
+
+      if (ahora.getMonth() === 11 && ahora.getDate() > 25) {
+        objetivoNavidad = new Date(anioActual + 1, 11, 25, 0, 0, 0);
+      }
+
+      const diferencia = objetivoNavidad - ahora;
+
+      if (diferencia <= 0) {
+        document.getElementById('reloj').innerHTML =
+          '<div class="mensaje-navidad" style="grid-column: 1 / -1;">¡FELIZ NAVIDAD!</div>';
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+      document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+      document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+      document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+    }
+
+    actualizarCronometro();
+    setInterval(actualizarCronometro, 1000);
+
+    // --- 2. Melodía clásica navideña (Jingle Bells estilo cajita musical) ---
+    let audioCtx = null;
+    let sonando = false;
+    let temporizadorMusica = null;
+
+    // Frecuencias de notas en Hz
+    const N = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+      G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33
+    };
+
+    // Secuencia: [frecuencia, duración en segundos]
+    const melodia = [
+      [N.E4, 0.25], [N.E4, 0.25], [N.E4, 0.5],
+      [N.E4, 0.25], [N.E4, 0.25], [N.E4, 0.5],
+      [N.E4, 0.25], [N.G4, 0.25], [N.C4, 0.35], [N.D4, 0.15], [N.E4, 0.9],
+
+      [N.F4, 0.25], [N.F4, 0.25], [N.F4, 0.35], [N.F4, 0.15],
+      [N.F4, 0.25], [N.E4, 0.25], [N.E4, 0.25], [N.E4, 0.15], [N.E4, 0.15],
+      [N.E4, 0.25], [N.D4, 0.25], [N.D4, 0.25], [N.E4, 0.25], [N.D4, 0.45], [N.G4, 0.45],
+
+      [N.E4, 0.25], [N.E4, 0.25], [N.E4, 0.5],
+      [N.E4, 0.25], [N.E4, 0.25], [N.E4, 0.5],
+      [N.E4, 0.25], [N.G4, 0.25], [N.C4, 0.35], [N.D4, 0.15], [N.E4, 0.9],
+
+      [N.F4, 0.25], [N.F4, 0.25], [N.F4, 0.35], [N.F4, 0.15],
+      [N.F4, 0.25], [N.E4, 0.25], [N.E4, 0.25], [N.E4, 0.15], [N.E4, 0.15],
+      [N.G4, 0.25], [N.G4, 0.25], [N.F4, 0.25], [N.D4, 0.25], [N.C4, 1.0]
+    ];
+
+    function tocarMelodia() {
+      if (!sonando) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+
+      let tiempo = audioCtx.currentTime + 0.05;
+
+      melodia.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, tiempo);
+
+        gain.gain.setValueAtTime(0.001, tiempo);
+        gain.gain.exponentialRampToValueAtTime(0.18, tiempo + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, tiempo + dur * 0.95);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(tiempo);
+        osc.stop(tiempo + dur);
+
+        tiempo += dur + 0.04;
+      });
+
+      const duracionTotalMs = (tiempo - audioCtx.currentTime + 0.6) * 1000;
+      temporizadorMusica = setTimeout(tocarMelodia, duracionTotalMs);
+    }
+
+    const btnMusica = document.getElementById('btnMusica');
+    btnMusica.addEventListener('click', () => {
+      if (!sonando) {
+        sonando = true;
+        btnMusica.textContent = 'Pausar música de Navidad';
+        btnMusica.classList.add('activo');
+        tocarMelodia();
+      } else {
+        sonando = false;
+        clearTimeout(temporizadorMusica);
+        if (audioCtx) {
+          audioCtx.close();
+          audioCtx = null;
+        }
+        btnMusica.textContent = 'Escuchar música de Navidad';
+        btnMusica.classList.remove('activo');
+      }
+    });
+  </script>
+</body>
+</html>
+
